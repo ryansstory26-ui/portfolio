@@ -15,33 +15,46 @@
 
 <style>
 /* Logo Animation */
-    
+    .navbar {
+      background: rgba(1, 1, 5, 0.016);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 50px rgba(167, 170, 163, 0.996);
+      border-bottom: 2px solid #eb530d41;
+      transition: all 0.4s ease;
+    }
+
+    .navbar :hover {
+      color: #f6fafac1;
+    }
+
     .navbar-brand {
       transition: all 0.4s ease;
     }
     .navbar-brand:hover {
-      transform: scale(1.1) rotate(5deg);
-      text-shadow: 0 0 20px #fffffff8;
+      transform: scale(1.2) rotate(5deg);
+      text-shadow: 0 0 30px #31fa0d;
     }
     footer-link {
-      transition: all 0.3s ease;
+      transition: all 0.4s ease;
     }
     footer-link:hover {
       color: #a76828;
-      transform: translateY(-5px) scale(1.1);
+      transform: translateY(-5px) scale(1.2);
+      box-shadow: #09e626 0 0 20px;
     }
 
     /* Text Hover Animation */
     h1, h2, .nav-link, p.lead {
-      transition: all 0.3s ease;
+      transition: all 0.4s ease;
     }
     h1:hover, h2:hover {
       transform: translateY(-5px);
       text-shadow: 0 0 15px rgba(243, 236, 234, 0.6);
     }
     .nav-link:hover {
-      color: #e6092e !important;
+      color: #09e626 !important;
       transform: translateX(8px);
+      text-shadow: #f5f8f5 0 0 20px;
     }
 
     /* Button Hover Effect */
@@ -55,18 +68,20 @@
     }
     .fade-in .btn:hover {
       background: #ff5722;
-      border-color: #ff5722;
+      border-color: #22ff6c;
     }
     .fade-in {
       opacity: 0;
       transform: translateY(30px);
-      transition: all 0.8s ease;
+      transition: all 0.4s ease;
     }
-    
     .fade-in.visible {
       opacity: 1;
       transform: translateY(0);
+      transition-delay: 0.4s;
     }
+    
+  
     @keyframes fadeIn {
       to { opacity: 1; transform: translateY(0); }
     }
@@ -77,39 +92,45 @@
     }
     .btn:hover {
       transform: translateY(-8px) scale(1.05);
-      box-shadow: 0 15px 30px rgba(240, 244, 241, 0.721);
+      box-shadow: 0 10px 20px rgba(240, 244, 241, 0.721);
     }
     .btn-danger:hover {
       background: #22ff4e;
       border-color: #ff5722;
+      border-color: var(--section-text);
     }
     .card {
       transition: all 0.3s ease;
     }
     .card:hover {
       transform: translateY(-12px);
-      box-shadow: 0 20px 40px rgba(104, 34, 255, 0.925);
+      box-shadow: 0 30px 40px rgba(14, 29, 231, 0.925);
     }
     .toggle-theme:hover {
       color: #ffeb3b;
       transform: rotate(15deg) scale(1.2);
+      box-shadow: 0 0 20px #ffeb3b;
     }
     .navbar-toggler:hover {
       color: #ee290680;
       transform: rotate(30deg) scale(1.0);
+      box-shadow: #00d4ff 0 0 15px;
     }
     .footer :hover {
       color: #9aa728;
       transform: translateY(-5px) scale(1.1);
     }
-    footer .logo:hover {
+    footer-logo:hover {
       background: #cb370a;
       border-color: #491f0a;
-      transform: translateY(-5px) scale(1.1);
+      transform: rotate(20deg) scale(1.0);
+      box-shadow: 0 15px 30px rgba(189, 164, 156, 0.8);
     }
     footer-logo:fade-in {
       opacity: 0;
       animation: fadeInFooter 6s forwards;
+      box-shadow: #0f0f0f 0 0 30px;
+      transform-origin: center;
     }
 
   </style>
@@ -119,7 +140,7 @@
 /* ==================== SECTION COLOR CUSTOMIZATION ==================== */
   /* NAVBAR */
   .navbar {
-    --section-bg: rgba(24, 69, 18, 0.712);
+    --section-bg: rgba(16, 19, 16, 0.712);
     --section-text: #0b20df84;
     --section-accent: #f0e7e5f0;
   }
@@ -134,29 +155,35 @@
   /* TENTANG SAYA / ABOUT */
   #tentang {
     --section-bg: #120d2e;
-    --section-text: #e0d9ff;
+    --section-text: #654adf;
     --section-accent: #9f5bff;
+  }
+  /* SKILLS */
+  #skills {
+    --section-bg: #090600;
+    --section-text: #e1e7ee;
+    --section-accent: #626cf4fd;
   }
 
   /* PROJECTS */
   #projects {
-    --section-bg: #c2c504;
-    --section-text: #f0e6ff;
+    --section-bg: #151416;
+    --section-text: #7e2d3c;
     --section-accent: #00d4ff;
   }
 
   /* CONTACT */
   #contact {
-    --section-bg: #0f1a2e;
+    --section-bg: #0f192e;
     --section-text: #d0e6ff;
     --section-accent: #28a745;
   }
 
   /* FOOTER */
   footer {
-    --section-bg: #043f14;
+    --section-bg: #1a4226;
     --section-text: #a2a4bd;
-    --section-accent: #952d0088;
+    --section-accent: #e2e1e7d4;
   }
 
   /* Terapkan warna ke masing-masing section */
@@ -230,8 +257,8 @@
 <body class="bg-dark text-light">
 
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-collapse bg-success-subtle fixed-top shadow-lg" style="background: var(--section-bg) !important;">
-    <div class="container">
+  <nav class="navbar navbar-expand-lg navbar-collapse bg-success-subtle fixed-top" style="background: var(--section-bg) !important;">
+    <div class="container fade-in">
       <a class="navbar-brand fw-bold fs-4 d-flex align-items-center" href="#">
         <img src="https://via.placeholder.com/40" alt="" class="me-2 rounded-circle"> 
         RyanWeb
@@ -297,7 +324,8 @@
   <div class="sparkle" style="top:65%;left:72%;--x:-85px;--y:100px;animation-delay:2.5s"></div>
   <div class="sparkle" style="top:30%;left:25%;--x:110px;--y:-160px;animation-delay:4.8s"></div>
   <div class="sparkle" style="top:82%;left:65%;--x:-75px;--y:90px;animation-delay:1.9s"></div>
-
+ <!-- Layer 2 -->
+  
   <!-- Layer 3 (Extra Padat) -->
   <div class="sparkle" style="top:20%;left:8%;--x:80px;--y:-100px;animation-delay:5.2s"></div>
   <div class="sparkle" style="top:55%;left:38%;--x:-60px;--y:145px;animation-delay:4.5s"></div>
@@ -348,13 +376,14 @@
   <!-- About -->
   <section id="about" class="section bg-success-subtle fade-in">
     <div class="container fade-in">
-      <h2 class="text-center display-5 fw-bold mb-5">Tentang Saya</h2>
+      <h2 class="text-center display-5 fw-bold mb-5">Tentang Saya</h2>  
       <div class="row align-items-center g-5">
         <div class="col-lg-5 text-center">
           <img src="foto-profil.jpg" alt="Ryan Profile" class="rounded-circle border border-5 border-primary shadow-lg" style="width: 280px; height: 280px; object-fit: cover;">
         </div>
         <div class="col-lg-7">
-          <p class="lead fs-5">Saya Ryan, 20 tahun, mahasiswa Teknik Informatika di Universitas Brawijaya.</p>
+          <p class="lead fs-2 mb-2">Assalamualaikum!</p>
+          <p>Saya Ryan, 20 tahun, mahasiswa Teknik Informatika di Universitas Brawijaya.</p>
           <p>Sedang belajar web development dari nol dengan tujuan bisa freelance dan menghasilkan uang.</p>
         </div>
       </div>
@@ -362,20 +391,20 @@
   </section>
 
   <!-- Skills -->
-  <section id="skills" class="section bg-dark fade-in">
+  <section id="skills" class="section" style="background: var(--section-bg); color: var(--section-text);">
     <div class="container fade-in">
-      <h2 class="text-center display-5 fw-bold mb-5">Skills Saat Ini</h2>
+      <h2 class="text-center text-accent [ color: var(--section-accent) ] display-5 fw-bold mb-5">Skills Saat Ini</h2>
       <div class="row g-4 text-center">
-        <div class="col-md-6 col-lg-3"><div class="card bg-info-subtle h-100 p-4"><i class="bi bi-filetype-html fs-1 text-danger mb-3"></i><h5>HTML</h5><p>Dasar</p></div></div>
-        <div class="col-md-6 col-lg-3"><div class="card bg-info-subtle h-100 p-4"><i class="bi bi-filetype-css fs-1 text-primary mb-3"></i><h5>CSS</h5><p>Dasar + Responsive</p></div></div>
-        <div class="col-md-6 col-lg-3"><div class="card bg-info-subtle h-100 p-4"><i class="bi bi-bootstrap fs-1 text-purple mb-3"></i><h5>Bootstrap 5</h5><p>Sedang dipelajari</p></div></div>
-        <div class="col-md-6 col-lg-3"><div class="card bg-info-subtle h-100 p-4"><i class="bi bi-filetype-js fs-1 text-warning mb-3"></i><h5>JavaScript</h5><p>Dasar</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card bg-success-subtle h-100 p-4"><i class="bi bi-filetype-html fs-1 text-danger mb-3"></i><h5>HTML</h5><p>Dasar</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card bg-success-subtle h-100 p-4"><i class="bi bi-filetype-css fs-1 text-primary mb-3"></i><h5>CSS</h5><p>Dasar + Responsive</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card bg-success-subtle h-100 p-4"><i class="bi bi-bootstrap fs-1 text-purple mb-3"></i><h5>Bootstrap 5</h5><p>Sedang dipelajari</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card bg-success-subtle h-100 p-4"><i class="bi bi-filetype-js fs-1 text-warning mb-3"></i><h5>JavaScript</h5><p>Dasar</p></div></div>
       </div>
     </div>
   </section>
 
   <!-- Projects (4 Project) -->
-  <section id="projects" class="section bg-black">
+  <section id="projects" class="background: var(--section-bg); color: var(--section-text);">
     <div class="container fade-in">
       <h2 class="text-center display-5 fw-bold mb-5">Projects</h2>
       <div class="raw align-self-center g-sm-5"></div>
@@ -432,10 +461,10 @@
       <div class="row justify-content-center">
         <div class="col-lg-8">
           <form>
-            <div class="mb-3"><input type="text" class="form-control bg-dark text-light" placeholder="Nama Lengkap"></div>
-            <div class="mb-3"><input type="email" class="form-control bg-dark text-light" placeholder="Email"></div>
-            <div class="mb-3"><textarea class="form-control bg-dark text-light" rows="5" placeholder="Pesan / Project yang diinginkan..."></textarea></div>
-            <button type="button" class="btn btn-primary w-50 btn-lg">Kirim Pesan</button>
+            <div class="mb-3"><input type="text" class="form-control background: var(--section-bg); color: var(--section-text);" placeholder="Nama Lengkap"></div>
+            <div class="mb-3"><input type="email" class="form-control background: var(--section-bg); color: var(--section-text)" placeholder="Email"></div>
+            <div class="mb-3"><textarea class="form-control background: var(--section-bg); color: var(--section-text)" rows="5" placeholder="Pesan / Project yang diinginkan..."></textarea></div>
+            <button type="button" class="btn btn-primary w-100 btn-lg">Kirim Pesan</button>
           </form>
         </div>
       </div>
@@ -458,9 +487,10 @@
         </div>
 
         <div class="col-md-4 text-center text-md-end">
-          <a href="https://instagram.com/ryans_story26/" class=" mx-3"><i class="bi bi-instagram fs-4"></i></a>
-          <a href="#" class=" mx-3"><i class="bi bi-github fs-4"></i></a>
-          <a href="#" class=" mx-3"><i class="bi bi-linkedin fs-4"></i></a>
+          <a href="https://instagram.com/ryans_story26/" class=" mx-3" style="color: var(--section-accent);"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="https://github.com/ryansstory26/" class=" mx-3" style="color: var(--section-accent);"><i class="bi bi-github fs-4"></i></a>
+          <a href="https://www.tiktok.com/@ryananwar24/" class=" mx-3" style="color: var(--section-accent);"><i class="bi bi-tiktok fs-4"></i></a>
+          <a href="https://wa.me/601124380295" class=" mx-3" style="color: var(--section-accent);"><i class="bi bi-whatsapp fs-4"></i></a>
         </div>
       </div>
     </div>
